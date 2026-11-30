@@ -106,6 +106,27 @@ jobs:
           git commit -q -m "rules: $(date -u +%Y-%m-%d)"
           git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dist
 
+      - name: 同步 README 条数
+        # README 的「档位与分类」表格每次构建后按 meta.json 重写，并更新时间戳。
+        # 内容未变时不提交，避免空提交；README.md 不在 push 触发路径内，不会形成循环。
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -u
+          python tools/update_readme.py build/meta.json README.md
+          status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "README 条数无变化，跳过提交"
+            exit 0
+          elif [ "$status" -ne 0 ]; then
+            echo "README 更新失败"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -q -m "docs: 同步 $(date -u +%Y-%m-%d) 档位条数"
+          git push origin HEAD:main
+
       - name: 生成发布说明
         if: steps.diff.outputs.changed == 'true'
         run: python tools/release_notes.py build/meta.json previous/meta.json release-notes.md

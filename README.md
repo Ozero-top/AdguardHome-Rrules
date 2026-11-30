@@ -1,6 +1,6 @@
 # adguardhome-rules
 
-给 [AdGuard Home 管理中心（luci-app-adguardhome-lite）](https://github.com/Ozero-top/luci-app-adguardhome-lite) 用的规则构建仓库：每 7 天自动抓取上游规则，归一化、去重、分类，按设备内存分档生成静态规则文件，发布到 `dist` 分支。
+给 [AdGuard Home 管理中心（luci-app-adguardhome-lite）](https://github.com/Ozero-top/luci-app-adguardhome-lite) 用的规则构建仓库：每天自动抓取上游规则，归一化、去重、分类，按设备内存分档生成静态规则文件，发布到 `dist` 分支。
 
 ## 订阅地址
 
@@ -44,6 +44,8 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/1024/ads.txt
 
 ### 2GB 及以上内存
 
+**这是唯一完整、无截断的档位**：收录全部 6 个分类（security、chinese、tracking、ads、annoyances、intl），并且**没有任何预算截断**——512/1GB 档受内存预算限制，security、chinese、tracking 三类会被砍掉大量规则（见下方 `meta.json` 的截断记录），本档一条不丢，归一化、去重后的结果全量保留。因此覆盖面最广、拦截最彻底，代价是条数最多、内存占用最高。
+
 ```
 # 安全防护：恶意软件、病毒下载站、钓鱼与诈骗域名
 https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/2048/security.txt
@@ -79,16 +81,18 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 | 档位 | 分类文件 | 实测条数 |
 |---|---|---|
 | 512（512MB 内存） | security 15000、chinese 60000、ads 60000 | 135,000 |
-| 1024（1GB 内存） | security 15000、chinese 120000、tracking 8000、ads 100851 | 243,851 |
-| 2048（2GB 及以上） | security 185316、chinese 227255、tracking 57140、ads 100851、annoyances 347、intl 3606 | 574,515 |
+| 1024（1GB 内存） | security 15000、chinese 120000、tracking 8000、ads 100163 | 243,163 |
+| 2048（2GB 及以上） | security 184458、chinese 227699、tracking 57512、ads 100163、annoyances 348、intl 3612 | 573,792 |
+
+> 数据更新于 2026-11-30 02:23（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
 
 - `intl`（外语/地区专项）只进 2048 档：来自 AdGuard for Android 预置的语言分区清单，只收录实测能抽出新增域名的 30 条，512MB/1GB 设备内存占用不受影响。
-
 - 同一档位内各分类文件互不重复：一条域名只归属档内优先级最高的分类。
 - 超出单类预算时，按「源可信度（`[source_priority]`）→ 被更多上游同时收录 → 域名」排序截断；截断数量写入 `meta.json`。
 - 白名单单独发布为 `allowlist.txt`，三档共用，优先级高于所有拦截规则；构建时白名单域名及其子域会从所有分类文件剔除，只订分类文件也不会误杀。
 - 上游误标的域名写进 `tools/protected-domains.txt`：构建时从所有分类文件剔除（含子域），并并入 `allowlist.txt`。例如 `gw.alicdn.com`（阿里系 App 静态资源 CDN，拦掉会导致闲鱼图片空白）。
 - 上游黑名单源里的 `@@` 例外会被提取成全局白名单，个别广告/遥测域名因此被整体放行。需要强制拦截的域名写进 `tools/force-block.txt`：构建时从白名单移除并强制归入 `ads`，例如 `ads.pinterest.com`、`metrics.icloud.com`。
+- 上游通用列表通常只收 `ad.xxx`、`track.xxx` 这类通用子域，国内平台自有的广告与埋点子域长期缺失。`tools/cn-platform-ads.txt` 补充这部分（如 `ad.bilibili.com`、`cm.bilibili.com`），归入 `chinese` 并在预算截断时优先保留。
 - 成人内容单独发布为 `manual/nsfw.txt`，不进入任何档位，需手动订阅。
 - 公共后缀（`com.cn`、`github.io` 等，按 Public Suffix List 判定）不会被写成拦截规则，避免整片站点被误杀。
 - 子域聚合每次构建输出 `build/agg-candidates.txt`：同一根域下 ≥10 个广告子域、且每个至少被 3 个源收录的根域。自动并入默认关闭，实测候选中会出现 americanexpress.co.uk、ricoh.ch 这类有真实主站的域名；确认无误后把根域写进 `tools/ad-roots.txt` 即可并入 `ads`。
@@ -100,10 +104,12 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 ```
 sources.toml           # 唯一输入：上游清单、分类、档位定义、聚合开关
 tools/build.py         # 抓取 → 归一化（含 PSL 校验）→ 分类 → 去重 → 分档产物
-tools/ad-roots.txt     # 手工确认的广告根域（整域兜底）
-tools/protected-domains.txt  # 构建级免拦清单：上游误标的基础服务域，构建时剔除并写入 allowlist
 tools/verify.py        # 门禁：语法、条数、档内重复、波动、源失败率
 tools/release_notes.py # 对比上版 meta.json，生成 Release 说明
+tools/protected-domains.txt  # 免拦清单：上游误标的基础服务域，构建时剔除并写入 allowlist
+tools/force-block.txt        # 强制拦截清单：覆盖上游 @@ 例外，构建时从白名单移除并归入 ads
+tools/ad-roots.txt           # 手工确认的广告根域（整域兜底，覆盖动态子域）
+tools/cn-platform-ads.txt    # 国内平台自有广告/埋点子域，归入 chinese 且优先保留
 .github/workflows/build.yml
 ```
 
@@ -112,6 +118,12 @@ tools/release_notes.py # 对比上版 meta.json，生成 Release 说明
 ```bash
 python tools/build.py --out build
 python tools/verify.py --out build
+```
+
+需要对比上一版做波动检查时，加上 `--previous`：
+
+```bash
+python tools/verify.py --out build --previous ../old-build/meta.json
 ```
 
 产物结构：
@@ -138,7 +150,7 @@ build/
 - 支持 `workflow_dispatch` 手动触发。
 - 每次构建自动在 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases) 发布一条说明：各档位分类的条数与增减、源抓取结果与波动最大的源、白名单/免拦/强制拦截清单计数。
 - 上游当天没有更新、规则内容与上版完全一致时，跳过推送 `dist`、发布 Release 和 purge 缓存，避免刷出空更新记录（比较时忽略文件头的版本与时间戳）。
-- 门禁不通过时不发布，`dist` 分支保留上一版产物，并自动开一条 Issue 附失败原因；同一问题未关闭时只追加评论，不会每周刷屏。
+- 门禁不通过时不发布，`dist` 分支保留上一版产物，并自动开一条 Issue 附失败原因；同一问题未关闭时只追加评论，不会重复刷屏。
 - 波动阈值：单个分类文件相对上版变化超过 30% **且** 绝对变化 ≥1000 条才判异常，避免 `annoyances`、`intl` 这类小文件的自然波动误报。主动重构时在提交信息里写 `[allow-drift]` 或手动触发时勾选「允许条数波动」即可放行。
 
 ## 许可
