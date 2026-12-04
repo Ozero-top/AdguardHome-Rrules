@@ -2,8 +2,8 @@ name: build-rules
 
 on:
   schedule:
-    # 每天 10:00 UTC（北京时间 18:00）重建一次
-    - cron: "0 10 * * *"
+    # 每天 17:30 UTC（北京时间次日 01:30）重建一次
+    - cron: "30 17 * * *"
   push:
     # 源清单或构建脚本变更时立即重建
     branches: [main]

@@ -146,7 +146,7 @@ build/
 
 ## 调度
 
-- 每天 10:00 UTC（北京时间 18:00）自动重建（`.github/workflows/build.yml`）。
+- 每天 17:30 UTC（北京时间次日 01:30）自动重建（`.github/workflows/build.yml`）。
 - 支持 `workflow_dispatch` 手动触发。
 - 每次构建自动在 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases) 发布一条说明：各档位分类的条数与增减、源抓取结果与波动最大的源、白名单/免拦/强制拦截清单计数。
 - 上游当天没有更新、规则内容与上版完全一致时，跳过推送 `dist`、发布 Release 和 purge 缓存，避免刷出空更新记录（比较时忽略文件头的版本与时间戳）。
