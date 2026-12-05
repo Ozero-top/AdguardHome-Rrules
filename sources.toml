@@ -245,6 +245,32 @@ categories = ["ads", "chinese"]
 license = "见上游仓库"
 homepage = "https://github.com/abclq/home-dns-adblock"
 
+# 国内 App 专项瘦身规则：Surge 模块，只取其中的 DOMAIN / DOMAIN-SUFFIX 行，
+# DOMAIN-KEYWORD、DOMAIN-REGEX 在 DNS 层无法表达，构建时自动丢弃。
+[[sources]]
+id = "douyin-lite"
+name = "抖音 Lite 广告清理"
+url = "https://raw.githubusercontent.com/k6nfmm7dbr-commits/douyin-lite/main/surge/douyin-lite-plus.sgmodule"
+categories = ["ads", "chinese"]
+license = "见上游仓库"
+homepage = "https://github.com/k6nfmm7dbr-commits/douyin-lite"
+
+[[sources]]
+id = "hongguo-lite"
+name = "红果短剧 Lite 广告清理"
+url = "https://raw.githubusercontent.com/k6nfmm7dbr-commits/hongguo-lite/main/surge/hongguo-lite-plus.sgmodule"
+categories = ["ads", "chinese"]
+license = "见上游仓库"
+homepage = "https://github.com/k6nfmm7dbr-commits/hongguo-lite"
+
+[[sources]]
+id = "wechat-lite"
+name = "微信 Lite 广告清理"
+url = "https://raw.githubusercontent.com/k6nfmm7dbr-commits/wechat-lite/main/surge/wechat-lite-plus.sgmodule"
+categories = ["ads", "chinese"]
+license = "见上游仓库"
+homepage = "https://github.com/k6nfmm7dbr-commits/wechat-lite"
+
 [[sources]]
 id = "my-ads-rule"
 name = "My Ads Rule"
@@ -377,14 +403,6 @@ url = "https://www.zoso.ro/pages/rolist.txt"
 categories = ["intl"]
 license = "见上游仓库"
 homepage = "https://www.zoso.ro"
-
-[[sources]]
-id = "reg-121-el"
-name = "Greek AdBlock Filter"
-url = "https://www.void.gr/kargig/void-gr-filters.txt"
-categories = ["intl"]
-license = "见上游仓库"
-homepage = "https://www.void.gr"
 
 [[sources]]
 id = "reg-124-pt"
@@ -571,6 +589,9 @@ adrules-dns = 50
 xinggsf = 50
 hagezi-pro-mini = 50
 home-dns-adblock = 40
+douyin-lite = 40
+hongguo-lite = 40
+wechat-lite = 40
 heidai-filters = 40
 heidai-filters-lite = 35
 my-ads-rule = 30

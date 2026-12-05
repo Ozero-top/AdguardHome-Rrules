@@ -24,6 +24,9 @@ ads5-normal-lq.zijieapi.com
 log.zijieapi.com
 mon.snssdk.com
 
+# 抖音 / 红果电商接口：商品推广位与电商 API，与正片播放无关，整域拦截
+ecombdapi.com
+
 # 淘宝 / 微信：广告点击统计、朋友圈广告上报
 t-adashx.ut.taobao.com
 shreport.weixin.qq.com
