@@ -279,6 +279,15 @@ categories = ["ads"]
 license = "见上游仓库"
 homepage = "https://github.com/DickaHandsome/My-Ads-Rule"
 
+# 国内 App 广告专项，覆盖开屏、信息流里通用列表没收录的域名
+[[sources]]
+id = "halflife"
+name = "HalfLifeList（无广告半条命）"
+url = "https://adguard.yojigen.tech/HalfLifeList.txt"
+categories = ["ads", "chinese"]
+license = "见上游仓库"
+homepage = "https://adguard.yojigen.tech"
+
 # 只单独发布，不自动加入档位
 [[sources]]
 id = "hagezi-nsfw"
@@ -595,6 +604,7 @@ wechat-lite = 40
 heidai-filters = 40
 heidai-filters-lite = 35
 my-ads-rule = 30
+halflife = 45
 shadowrocket-startup-ad = 20
 adg-mobile = 20
 
