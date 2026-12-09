@@ -536,17 +536,31 @@ def main():
 
     # 白名单从黑名单剔除：白名单域名及其子域不应再出现在分类文件里，
     # 否则只订阅分类文件、没订阅 allowlist.txt 的用户仍会被误杀。
+    # 手工清单（ad-roots / cn-platform-ads）是明确要拦的，优先级高于上游 @@ 例外：
+    # 这类域名保留在分类文件里，同时从白名单产物移除，否则白名单会把它放行。
     allow_removed = 0
+    pinned_kept = 0
     if allowed:
         victims = []
         for domain in blocked:
             labels = domain.split(".")
-            if any(".".join(labels[i:]) in allowed for i in range(len(labels))):
-                victims.append(domain)
+            matched = None
+            for i in range(len(labels)):
+                candidate = ".".join(labels[i:])
+                if candidate in allowed:
+                    matched = candidate
+                    break
+            if matched is None:
+                continue
+            if domain in pinned or matched in pinned:
+                allowed.pop(matched, None)
+                pinned_kept += 1
+                continue
+            victims.append(domain)
         for domain in victims:
             del blocked[domain]
         allow_removed = len(victims)
-        log("  白名单剔除          %7d 条" % allow_removed)
+        log("  白名单剔除          %7d 条（手工清单保留 %d）" % (allow_removed, pinned_kept))
 
     # 构建级免拦清单：上游误标的基础服务域（如 gw.alicdn.com）在此剔除，
     # 同时并入白名单产物，保证只订阅 allowlist 的用户也能放行。

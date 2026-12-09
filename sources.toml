@@ -163,15 +163,6 @@ categories = ["security"]
 license = "GPL-3.0"
 homepage = "https://github.com/hagezi/dns-blocklists"
 
-# HaGeZi Multi Pro Mini：广告 + 跟踪综合源，补足独立跟踪源的覆盖面
-[[sources]]
-id = "hagezi-pro-mini"
-name = "HaGeZi Multi Pro Mini"
-url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt"
-categories = ["tracking"]
-license = "GPL-3.0"
-homepage = "https://github.com/hagezi/dns-blocklists"
-
 # 第三方中文与综合源
 [[sources]]
 id = "adrules-dns"
@@ -596,7 +587,6 @@ easylist = 55
 oisd-big = 55
 adrules-dns = 50
 xinggsf = 50
-hagezi-pro-mini = 50
 home-dns-adblock = 40
 douyin-lite = 40
 hongguo-lite = 40
