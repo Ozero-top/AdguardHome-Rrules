@@ -88,6 +88,7 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 
 - `intl`（外语/地区专项）只进 2048 档：来自 AdGuard for Android 预置的语言分区清单，只收录实测能抽出新增域名的 30 条，512MB/1GB 设备内存占用不受影响。
 - 同一档位内各分类文件互不重复：一条域名只归属档内优先级最高的分类。
+- 分类归属延续：构建前先取 `dist` 上一版全量档（2048）的分类文件作对照，域名沿用上一版所属分类；只有本版已没有任何该类源收录它时才按顺序重新判定。这样上游标签偶发变化（某天多挂一个 `tracking` 标签）不会让域名在两个文件之间来回搬移，客户端也不会忽多忽少。
 - 超出单类预算时，按「源可信度（`[source_priority]`）→ 被更多上游同时收录 → 域名」排序截断；截断数量写入 `meta.json`。
 - 白名单单独发布为 `allowlist.txt`，三档共用，优先级高于所有拦截规则；构建时白名单域名及其子域会从所有分类文件剔除，只订分类文件也不会误杀。
 - 上游误标的域名写进 `tools/protected-domains.txt`：构建时从所有分类文件剔除（含子域），并并入 `allowlist.txt`。例如 `gw.alicdn.com`（阿里系 App 静态资源 CDN，拦掉会导致闲鱼图片空白）。
@@ -126,6 +127,12 @@ python tools/verify.py --out build
 python tools/verify.py --out build --previous ../old-build/meta.json
 ```
 
+构建时也可以把上一版产物目录传给 `build.py`，让分类归属延续上一版：
+
+```bash
+python tools/build.py --out build --previous ../old-build
+```
+
 产物结构：
 
 ```
@@ -147,6 +154,7 @@ build/
 ## 调度
 
 - 每天 17:30 UTC（北京时间次日 01:30）自动重建（`.github/workflows/build.yml`）。
+- 构建前先拉取 `dist` 上一版产物：用于分类归属延续，也用作条数波动门禁的对比基线。
 - 支持 `workflow_dispatch` 手动触发。
 - 每次构建自动在 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases) 发布一条说明：各档位分类的条数与增减、源抓取结果与波动最大的源、白名单/免拦/强制拦截清单计数，以及跨分类迁移条数（同一域名换了文件，不等于被删除）。
 - 上游当天没有更新、规则内容与上版完全一致时，跳过推送 `dist`、发布 Release 和 purge 缓存，避免刷出空更新记录（比较时忽略文件头的版本与时间戳）。

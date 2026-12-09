@@ -347,10 +347,55 @@ def clean_output(out):
         (out / name).unlink(missing_ok=True)
 
 
+def load_previous_categories(tier_dir, order):
+    """读取上一版全量档各分类产物的域名归属，用于分类归属延续。
+
+    任一分类文件缺失就整体放弃延续（例如首轮构建、dist 结构变更），
+    否则会只延续一部分域名，反而让产物更难解释。
+    """
+    if not tier_dir or not tier_dir.is_dir():
+        return {}
+    mapping = {}
+    for name in order:
+        path = tier_dir / ("%s.txt" % name)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            return {}
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith("||") and line.endswith("^"):
+                mapping[line[2:-1]] = name
+    return mapping
+
+
+def pick_category(entry, order, previous):
+    """决定域名归入哪个分类，返回 (分类, 是否由上版延续而来)。
+
+    手工清单直接生效；安全类只要有源认领就优先；
+    其次延续上一版的分类（本版仍被该类源收录时），最后才按档内顺序重新判定。
+    """
+    manual = entry.get("manual_category")
+    if manual:
+        return manual, False
+    labels = entry["categories"]
+    if "security" in labels:
+        return "security", False
+    base = None
+    for name in order:
+        if name in labels:
+            base = name
+            break
+    if previous and previous != base and previous in labels and previous in order:
+        return previous, True
+    return base, False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(ROOT / "build"))
     parser.add_argument("--offline", action="store_true", help="只用缓存，不联网")
+    parser.add_argument("--previous", default=None, help="上版产物目录，用于分类归属延续")
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
 
@@ -601,18 +646,29 @@ def main():
     tiers = config["tiers"]
     budgets = config.get("budgets", {})
     categories = config["categories"]
+    # 分类归属延续：读上一版全量档的域名→分类记录；没有上版产物时按顺序全新判定
+    full_tier = max(tiers, key=lambda name: len(tiers[name]))
+    previous_dir = Path(args.previous) / str(full_tier) if args.previous else None
+    previous_categories = load_previous_categories(previous_dir, tiers[full_tier])
+    if previous_categories:
+        log("  归属延续           读取上版 %d 条分类记录" % len(previous_categories))
+    else:
+        log("  归属延续           无上版产物，本版按顺序判定")
+
     meta_tiers = {}
+    stability_kept = 0
     for tier in sorted(tiers, key=int):
         order = tiers[tier]
         tier_budget = budgets.get(str(tier), {})
         buckets = {name: [] for name in order}
         for domain in sorted(blocked):
-            labels = blocked[domain]["categories"]
-            for name in order:
-                if name in labels:
-                    buckets[name].append((domain, blocked[domain].get("priority", 0),
-                                          len(blocked[domain]["sources"]), domain in pinned))
-                    break
+            entry = blocked[domain]
+            cat, kept = pick_category(entry, order, previous_categories.get(domain))
+            if cat in buckets:
+                buckets[cat].append((domain, entry.get("priority", 0),
+                                     len(entry["sources"]), domain in pinned))
+                if kept and tier == full_tier:
+                    stability_kept += 1
         meta_files = {}
         meta_dropped = {}
         for name in order:
@@ -677,6 +733,7 @@ def main():
         "agg_roots_added": len(agg_roots),
         "agg_candidates_total": len(agg_candidates),
         "agg_candidates_sample": [item[0] for item in agg_candidates[:50]],
+        "stability_kept": stability_kept,
         "tiers": meta_tiers,
         "sources": source_stats,
         "failures": failures,

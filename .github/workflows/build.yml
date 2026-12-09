@@ -41,14 +41,16 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 构建规则
-        run: python tools/build.py --out build
-
-      - name: 取上轮结果做波动对比
+      - name: 取上轮结果（波动对比 + 归属延续）
+        # 构建前先取 dist 上一版产物：既用于条数波动门禁，
+        # 也用于读上一版域名分类，让分类归属在源标签变化时保持稳定。
         run: |
           mkdir -p previous
           git fetch --depth=1 origin dist || true
           git archive FETCH_HEAD 2>/dev/null | tar -x -C previous 2>/dev/null || true
+
+      - name: 构建规则
+        run: python tools/build.py --out build --previous previous
 
       - name: 检测产物是否有变化
         id: diff
