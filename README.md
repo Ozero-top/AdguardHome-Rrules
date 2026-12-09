@@ -82,9 +82,9 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 |---|---|---|
 | 512（512MB 内存） | security 15000、chinese 60000、ads 60000 | 135,000 |
 | 1024（1GB 内存） | security 15000、chinese 120000、tracking 1784、ads 120000 | 256,784 |
-| 2048（2GB 及以上） | security 140215、chinese 254567、tracking 1784、ads 171557、annoyances 404、intl 3609 | 572,136 |
+| 2048（2GB 及以上） | security 140215、chinese 254567、tracking 1784、ads 171558、annoyances 404、intl 3609 | 572,137 |
 
-> 数据更新于 2026-12-10 01:59（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
+> 数据更新于 2026-12-10 02:09（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
 
 - `intl`（外语/地区专项）只进 2048 档：来自 AdGuard for Android 预置的语言分区清单，只收录实测能抽出新增域名的 30 条，512MB/1GB 设备内存占用不受影响。
 - 同一档位内各分类文件互不重复：一条域名只归属档内优先级最高的分类。
