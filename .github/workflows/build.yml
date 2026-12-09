@@ -32,6 +32,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 默认只取 1 条提交，合并提交会吞掉 [allow-drift] 标记；
+          # 多取几条，才能看到最近 5 条提交信息。
+          fetch-depth: 10
 
       - uses: actions/setup-python@v5
         with:
