@@ -46,6 +46,62 @@ def prev_file_count(prev, tier, name):
     return prev.get("tiers", {}).get(tier, {}).get("files", {}).get(name)
 
 
+def load_tier_domains(directory, tier, name):
+    """读取某档某分类产物的域名集合，用于判断「换文件」而不是「被删除」。"""
+    path = Path(directory) / str(tier) / ("%s.txt" % name)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return {line.strip()[2:-1] for line in text.splitlines() if line.startswith("||")}
+
+
+def render_moves(cur_path, prev_path):
+    """统计上一版在某分类、本版被归到别的分类的条数。
+
+    分类只看票数/顺序，同一域名换了文件不代表被删掉；没有这段说明时，
+    只能看到「通用广告少了一万条」，误以为是漏拦。
+    """
+    cur_dir, prev_dir = Path(cur_path).parent, Path(prev_path).parent
+    cur = load(cur_path)
+    if not cur or not prev_dir.is_dir():
+        return []
+    tiers = cur.get("tiers", {})
+    if not tiers:
+        return []
+    tier = max(tiers, key=int)
+    names = list(tiers[tier].get("files", {}))
+    old = {name: load_tier_domains(prev_dir, tier, name) for name in names}
+    new = {name: load_tier_domains(cur_dir, tier, name) for name in names}
+    if any(value is None for value in old.values()) or any(value is None for value in new.values()):
+        return []
+
+    moves = {}
+    for src_name, domains in old.items():
+        lost = domains - new[src_name]
+        if not lost:
+            continue
+        for dst_name, now_domains in new.items():
+            if dst_name == src_name:
+                continue
+            hit = len(lost & now_domains)
+            if hit:
+                moves[(src_name, dst_name)] = hit
+
+    shown = [(pair, count) for pair, count in
+             sorted(moves.items(), key=lambda item: -item[1]) if count >= 200][:4]
+    if not shown:
+        return []
+    lines = ["### 跨类迁移", "",
+             "下列域名只是换了分类文件，仍在拦截范围内（%s 档）：" % TIER_LABEL.get(tier, tier), ""]
+    for (src_name, dst_name), count in shown:
+        lines.append("- %s → %s：%s 条" % (
+            CATEGORY_LABEL.get(src_name, src_name),
+            CATEGORY_LABEL.get(dst_name, dst_name),
+            fmt(count)))
+    return lines
+
+
 def render_tiers(cur, prev):
     lines = ["### 档位明细", "", "| 档位 | 分类 | 本版 | 较上版 |", "|---|---|---|---|"]
     prev_tiers = (prev or {}).get("tiers", {})
@@ -140,6 +196,10 @@ def main():
     lines += [""]
     lines += render_tiers(cur, prev)
     lines += [""]
+    moves = render_moves(cur_path, prev_path)
+    if moves:
+        lines += moves
+        lines += [""]
     lines += render_sources(cur, prev)
     lines += [""]
     lines += render_lists(cur)
