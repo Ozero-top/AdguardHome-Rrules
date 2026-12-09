@@ -79,7 +79,9 @@ def fetch(url, offline=False):
         blob = cache_file.read_bytes()
         return blob.decode("utf-8", "replace"), "cache", len(blob)
 
-    if cache_file.exists() and time.time() - cache_file.stat().st_mtime < 12 * 3600:
+    # 缓存有效期必须短于调度间隔（8 小时），否则每隔一轮就会复用上一轮的旧数据，
+    # 产物没变化被跳过推送，实际更新频率会被拖回 24 小时。
+    if cache_file.exists() and time.time() - cache_file.stat().st_mtime < 6 * 3600:
         blob = cache_file.read_bytes()
         return blob.decode("utf-8", "replace"), "cache", len(blob)
 

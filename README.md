@@ -1,6 +1,6 @@
 # adguardhome-rules
 
-给 [AdGuard Home 管理中心（luci-app-adguardhome-lite）](https://github.com/Ozero-top/luci-app-adguardhome-lite) 用的规则构建仓库：每天自动抓取上游规则，归一化、去重、分类，按设备内存分档生成静态规则文件，发布到 `dist` 分支。
+给 [AdGuard Home 管理中心（luci-app-adguardhome-lite）](https://github.com/Ozero-top/luci-app-adguardhome-lite) 用的规则构建仓库：定时自动抓取上游规则，归一化、去重、分类，按设备内存分档生成静态规则文件，发布到 `dist` 分支。
 
 ## 订阅地址
 
@@ -153,11 +153,11 @@ build/
 
 ## 调度
 
-- 每天 17:30 UTC（北京时间次日 01:30）自动重建（`.github/workflows/build.yml`）。
+- 每 8 小时自动重建一次（`.github/workflows/build.yml`）：UTC 01:30 / 09:30 / 17:30，对应北京时间 09:30 / 17:30 / 次日 01:30。
 - 构建前先拉取 `dist` 上一版产物：用于分类归属延续，也用作条数波动门禁的对比基线。
 - 支持 `workflow_dispatch` 手动触发。
 - 每次构建自动在 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases) 发布一条说明：各档位分类的条数与增减、源抓取结果与波动最大的源、白名单/免拦/强制拦截清单计数，以及跨分类迁移条数（同一域名换了文件，不等于被删除）。
-- 上游当天没有更新、规则内容与上版完全一致时，跳过推送 `dist`、发布 Release 和 purge 缓存，避免刷出空更新记录（比较时忽略文件头的版本与时间戳）。
+- 本轮上游没有更新、规则内容与上版完全一致时，跳过推送 `dist`、发布 Release 和 purge 缓存，避免刷出空更新记录（比较时忽略文件头的版本与时间戳）。
 - 门禁不通过时不发布，`dist` 分支保留上一版产物，并自动开一条 Issue 附失败原因；同一问题未关闭时只追加评论，不会重复刷屏。
 - 波动阈值：单个分类文件相对上版变化超过 30% **且** 绝对变化 ≥1000 条才判异常，避免 `annoyances`、`intl` 这类小文件的自然波动误报。主动重构时在提交信息里写 `[allow-drift]` 或手动触发时勾选「允许条数波动」即可放行。
 
