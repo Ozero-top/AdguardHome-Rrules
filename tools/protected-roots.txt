@@ -1,0 +1,16 @@
+# 构建级免拦根域清单
+#
+# 与 protected-domains.txt 的区别：这里只剔除「根域条目本身」，其广告/遥测子域
+# 仍照常拦截。用于「根域是真实主站、子域才是广告设施」的域名。
+#
+# 典型来源：上游把 ||facebook.com^$third-party 这类「仅第三方引用时拦截」的规则
+# 交给 DNS 层时，只能降级成整域拦截（DNS 没有第三方概念），结果主站也打不开。
+#
+# 收录标准：
+#   1. 根域本身是用户要正常访问的主站，拦掉会直接导致打不开；
+#   2. 只写根域，不要写子域；子域需要放行请写 protected-domains.txt；
+#   3. 每次新增请附一行注释说明依据。
+
+# facebook.com：My-Ads-Rule 的 ||facebook.com^$third-party 被降级为整域拦截，
+# 导致 www.facebook.com 无法访问。ads/graph/api2/connect 等子域继续拦截。
+facebook.com

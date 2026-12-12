@@ -655,6 +655,23 @@ def main():
             allowed.setdefault(domain, set()).add("protected-domains")
         log("  免拦清单            %7d 条（剔除 %d）" % (len(protect_set), protect_removed))
 
+    # 构建级免拦根域：只剔除根域条目本身，子域照常拦截。
+    # 上游的 ||facebook.com^$third-party 在 DNS 层只能降级成整域拦截（没有第三方概念），
+    # 会把主站一起拦掉；这里去掉根域条目，ads/graph/connect 等广告子域仍然生效。
+    # 不能并入 allowlist.txt——AGH 白名单对整棵域树生效，放行根域等于放行全部子域。
+    roots_protect_file = ROOT / "tools" / "protected-roots.txt"
+    roots_protect_set = set()
+    roots_protect_removed = 0
+    if roots_protect_file.exists():
+        roots_protect_set, _ = parse_source(roots_protect_file.read_text(encoding="utf-8"))
+        for domain in roots_protect_set:
+            if domain in pinned:
+                continue
+            if blocked.pop(domain, None) is not None:
+                roots_protect_removed += 1
+        log("  免拦根域            %7d 条（剔除根域条目 %d）"
+            % (len(roots_protect_set), roots_protect_removed))
+
     # 强制拦截清单：优先级高于白名单。上游黑名单源里的 @@ 例外会被提取成全局白名单，
     # 这里列出的域名从白名单移除并强制归入 ads，避免广告/遥测端点被整体放行。
     force_file = ROOT / "tools" / "force-block.txt"
@@ -765,6 +782,8 @@ def main():
         "ad_roots_added": roots_added,
         "protected_domains": sorted(protect_set),
         "protected_removed": protect_removed,
+        "protected_roots": sorted(roots_protect_set),
+        "protected_roots_removed": roots_protect_removed,
         "force_block_domains": sorted(force_set),
         "force_block_overrode": force_overrode,
         "agg_roots_added": len(agg_roots),

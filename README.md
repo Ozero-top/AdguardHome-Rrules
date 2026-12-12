@@ -88,7 +88,7 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 |---|---|---|
 | 512（512MB 内存） | security 15000、chinese 60000、tracking 1694、ads 60000 | 136,694 |
 | 1024（1GB 内存） | security 15000、chinese 120000、tracking 1694、ads 120000、annoyances 413 | 257,107 |
-| 2048（2GB 及以上） | security 136048、chinese 244294、tracking 1694、ads 197165、annoyances 413、intl 3663 | 583,277 |
+| 2048（2GB 及以上） | security 136086、chinese 244283、tracking 1694、ads 197010、annoyances 413、intl 3664 | 583,150 |
 
 > 数据更新于 2026-12-12 17:33（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
 
@@ -100,6 +100,7 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 - 父域剪枝：同一分类文件内若某域名的父域已被拦截（如 `westpac.com.au.ssl.d2.sc.omtrdc.net` 之于 `omtrdc.net`），该子域规则不再生效，构建时剪掉并把预算让给未被覆盖的域名。512/1GB 档的 security 因此能换进约 2,300 条新域名，2048 档则减少约 2.3 万条冗余。
 - 白名单单独发布为 `allowlist.txt`，三档共用，优先级高于所有拦截规则；构建时白名单域名及其子域会从所有分类文件剔除，只订分类文件也不会误杀。
 - 上游误标的域名写进 `tools/protected-domains.txt`：构建时从所有分类文件剔除（含子域），并并入 `allowlist.txt`。例如 `gw.alicdn.com`（阿里系 App 静态资源 CDN，拦掉会导致闲鱼图片空白）。
+- 主站根域被误拦写进 `tools/protected-roots.txt`：只剔除根域条目本身，其广告/遥测子域照常拦截。典型来源是 `||facebook.com^$third-party` 这类「仅第三方引用时拦截」的规则——DNS 层没有第三方概念，降级成整域拦截后主站也打不开。这类域名不能并入 `allowlist.txt`，因为 AGH 白名单对整棵域树生效，放行根域等于放行全部子域。
 - 上游黑名单源里的 `@@` 例外会被提取成全局白名单，个别广告/遥测域名因此被整体放行。需要强制拦截的域名写进 `tools/force-block.txt`：构建时从白名单移除并强制归入 `ads`，例如 `ads.pinterest.com`、`metrics.icloud.com`。
 - 上游通用列表通常只收 `ad.xxx`、`track.xxx` 这类通用子域，国内平台自有的广告与埋点子域长期缺失。`tools/cn-platform-ads.txt` 补充这部分（如 `ad.bilibili.com`、`cm.bilibili.com`），归入 `chinese` 并在预算截断时优先保留。
 - 成人内容单独发布为 `manual/nsfw.txt`，不进入任何档位，需手动订阅。
@@ -116,6 +117,7 @@ tools/build.py         # 抓取 → 归一化（含 PSL 校验）→ 分类 → 
 tools/verify.py        # 门禁：语法、条数、档内重复、波动、源失败率
 tools/release_notes.py # 对比上版 meta.json，生成 Release 说明
 tools/protected-domains.txt  # 免拦清单：上游误标的基础服务域，构建时剔除并写入 allowlist
+tools/protected-roots.txt    # 免拦根域清单：只剔除根域条目，子域照常拦截
 tools/force-block.txt        # 强制拦截清单：覆盖上游 @@ 例外，构建时从白名单移除并归入 ads
 tools/ad-roots.txt           # 手工确认的广告根域（整域兜底，覆盖动态子域）
 tools/cn-platform-ads.txt    # 国内平台自有广告/埋点子域，归入 chinese 且优先保留
