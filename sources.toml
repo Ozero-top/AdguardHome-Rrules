@@ -71,14 +71,6 @@ categories = ["ads", "annoyances"]
 license = "GPL-3.0"
 homepage = "https://github.com/AdguardTeam/FiltersRegistry"
 
-[[sources]]
-id = "adg-dnsfilter"
-name = "AdGuard DNS Filter"
-url = "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt"
-categories = ["ads"]
-license = "GPL-3.0"
-homepage = "https://github.com/AdguardTeam/FiltersRegistry"
-
 # EasyList 系列与国内常用源
 [[sources]]
 id = "easylist"
@@ -193,14 +185,6 @@ id = "goodbye-ads-dns"
 name = "GOODBYEADS"
 url = "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/dns.txt"
 categories = ["ads", "chinese"]
-license = "见上游仓库"
-homepage = "https://github.com/8680/GOODBYEADS"
-
-[[sources]]
-id = "goodbye-ads-domain"
-name = "GOODBYEADS Domain"
-url = "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/ad-domain.txt"
-categories = ["ads"]
 license = "见上游仓库"
 homepage = "https://github.com/8680/GOODBYEADS"
 
@@ -601,7 +585,6 @@ hostlist-malware = 100
 hostlist-tracking = 95
 adg-chinese = 90
 adg-base = 90
-adg-dnsfilter = 90
 hostlist-dns = 90
 antiad = 85
 adg-spyware = 80
@@ -611,12 +594,10 @@ awavenue = 70
 easyprivacy = 70
 hagezi-tif-mini = 65
 goodbye-ads-dns = 60
-goodbye-ads-domain = 60
 easylist = 55
 oisd-big = 55
 1hosts-lite = 50
 perflyst-sessionreplay = 50
-perflyst-smarttv = 45
 adrules-dns = 50
 xinggsf = 50
 home-dns-adblock = 40
@@ -626,6 +607,7 @@ wechat-lite = 40
 heidai-filters = 40
 heidai-filters-lite = 35
 my-ads-rule = 30
+perflyst-smarttv = 80
 halflife = 45
 shadowrocket-startup-ad = 20
 adg-mobile = 20

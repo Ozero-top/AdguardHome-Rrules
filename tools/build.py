@@ -165,11 +165,11 @@ def load_tranco(offline=False):
         blob = _cached_download(TRANCO_URL, "tranco-top1m.zip", TRANCO_TTL, offline)
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             with archive.open(archive.namelist()[0]) as handle:
-                names = set()
+                names = {}
                 for line in io.TextIOWrapper(handle, encoding="utf-8"):
                     parts = line.strip().split(",")
-                    if len(parts) == 2:
-                        names.add(parts[1].lower())
+                    if len(parts) == 2 and parts[1] and parts[0].isdigit():
+                        names.setdefault(parts[1].lower(), int(parts[0]))
     except Exception as exc:  # noqa: BLE001
         log("  警告：Tranco 热度表加载失败，跳过子域聚合（%s）" % exc)
         _TRANCO = None
@@ -369,6 +369,37 @@ def load_previous_categories(tier_dir, order):
             if line.startswith("||") and line.endswith("^"):
                 mapping[line[2:-1]] = name
     return mapping
+
+
+def _ancestors(domain):
+    """由内到外列举域名的各级父域，不含域名本身与顶级域。"""
+    parts = domain.split(".")
+    return [".".join(parts[i:]) for i in range(1, len(parts) - 1)]
+
+
+def prune_covered(items, limit):
+    """剪掉「父域已在同一文件内被拦」的子域，并用后续候选补足预算。
+
+    父域被拦后子域规则不再生效，留着只占预算名额；剪掉后预算能让给真正
+    未被覆盖的域名。手工清单（pinned）不参与剪枝。items 需已排序。
+    """
+    head = items[:limit] if limit else items
+    chosen = {pair[0] for pair in head}
+    redundant = {pair[0] for pair in head
+                 if not pair[3] and any(a in chosen for a in _ancestors(pair[0]))}
+    if not redundant:
+        return head, 0
+    kept = [pair for pair in head if pair[0] not in redundant]
+    if limit and len(kept) < limit:
+        alive = {pair[0] for pair in kept}
+        for pair in items[len(head):]:
+            if len(kept) >= limit:
+                break
+            if any(a in alive for a in _ancestors(pair[0])):
+                continue
+            kept.append(pair)
+            alive.add(pair[0])
+    return kept, len(redundant)
 
 
 def pick_category(entry, order, previous):
@@ -676,13 +707,17 @@ def main():
         for name in order:
             items = buckets[name]
             limit = tier_budget.get(name)
-            dropped = 0
-            if limit and len(items) > limit:
-                # 手工清单优先，其次源可信度、被更多上游同时收录，最后按域名稳定排序。
-                # 只用源数排序会让低预算档按字母序随机切掉高价值域名（如恶意软件清单）。
-                items.sort(key=lambda pair: (0 if pair[3] else 1, -pair[1], -pair[2], pair[0]))
-                dropped = len(items) - limit
-                items = items[:limit]
+            # 手工清单优先，其次源可信度、被更多上游同时收录；
+            # 同分时按 Tranco 热度升序——热度高的域名在广告清单里出现即说明是
+            # 主流广告/监测设施，漏拦影响面最大，优先保留；未收录的排在最后。
+            items.sort(key=lambda pair: (
+                0 if pair[3] else 1, -pair[1], -pair[2],
+                _TRANCO.get(pair[0], 10 ** 9) if _TRANCO else 0, pair[0]))
+            dropped = max(0, len(items) - limit) if limit else 0
+            # 父域已被拦的子域不再生效，剪掉把预算让给未覆盖的域名
+            items, pruned = prune_covered(items, limit)
+            if pruned:
+                log("  %s/%-11s 父域覆盖剪枝 %d 条" % (tier, name, pruned))
             domains = sorted(domain for domain, _p, _count, _pinned in items)
             info = categories.get(name, {})
             write_rule_file(
