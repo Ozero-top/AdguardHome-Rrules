@@ -558,8 +558,8 @@ min_sources = 3
 # 列表顺序即「一条规则在档内的归属优先级」，靠前的分类先拿到规则；
 # 每条规则在档内只归属一个分类，保证同档各文件互不重复。
 [tiers]
-"512" = ["security", "chinese", "ads"]
-"1024" = ["security", "chinese", "tracking", "ads"]
+"512" = ["security", "chinese", "tracking", "ads"]
+"1024" = ["security", "chinese", "tracking", "ads", "annoyances"]
 "2048" = ["security", "chinese", "tracking", "ads", "annoyances", "intl"]
 
 # 各档单分类条数预算：超出时按「源可信度 → 被更多上游收录 → 域名」排序截断
@@ -567,15 +567,18 @@ min_sources = 3
 [budgets."512"]
 security = 15000
 chinese = 60000
+# 实测真正只属于 tracking 的域名约 1700 条（其余埋点都被中文清单先归入 chinese），
+# 预算给 8000 只会闲置，压到 2000 让档位总条数更贴近实际占用。
+tracking = 2000
 ads = 60000
 
 [budgets."1024"]
 security = 15000
 chinese = 120000
-# 实测真正只属于 tracking 的域名约 1800 条（其余埋点都被中文清单先归入 chinese），
-# 预算给 8000 只会闲置，压到 2000 让档位总条数更贴近实际占用。
 tracking = 2000
 ads = 120000
+# annoyances 全量仅 400 余条，给足预算即可，实际不会触顶
+annoyances = 2000
 
 # 源可信度：预算截断时数值大的源优先保留，未列出的源按 0 处理。
 # 只影响 512MB/1GB 档「留谁」，不改变各档总条数与内存占用；2048 档不截断。

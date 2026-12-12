@@ -22,6 +22,9 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/512/security.txt
 # 中文站点：中文网站与国内 App 的广告、统计域名
 https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/512/chinese.txt
 
+# 跟踪统计：埋点、统计、邮件跟踪、跨站跟踪
+https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/512/tracking.txt
+
 # 通用广告：通用广告与推广域名
 https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/512/ads.txt
 ```
@@ -40,6 +43,9 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/1024/tracking.txt
 
 # 通用广告：通用广告与推广域名
 https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/1024/ads.txt
+
+# 干扰元素：弹窗、Cookie 提示、移动横幅、应用推荐
+https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/1024/annoyances.txt
 ```
 
 ### 2GB 及以上内存
@@ -80,13 +86,14 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 
 | 档位 | 分类文件 | 实测条数 |
 |---|---|---|
-| 512（512MB 内存） | security 15000、chinese 60000、ads 60000 | 135,000 |
-| 1024（1GB 内存） | security 15000、chinese 120000、tracking 1694、ads 120000 | 256,694 |
-| 2048（2GB 及以上） | security 136048、chinese 244295、tracking 1694、ads 197058、annoyances 413、intl 3663 | 583,171 |
+| 512（512MB 内存） | security 15000、chinese 60000、tracking 1694、ads 60000 | 136,694 |
+| 1024（1GB 内存） | security 15000、chinese 120000、tracking 1694、ads 120000、annoyances 413 | 257,107 |
+| 2048（2GB 及以上） | security 136086、chinese 244283、tracking 1694、ads 197008、annoyances 413、intl 3664 | 583,148 |
 
 > 数据更新于 2026-12-12 16:40（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
 
 - `intl`（外语/地区专项）只进 2048 档：来自 AdGuard for Android 预置的语言分区清单，只收录实测能抽出新增域名的 30 条，512MB/1GB 设备内存占用不受影响。
+- `tracking` 三档全有，`annoyances` 从 1GB 档起收录：这两类全量分别只有约 1700 条和 400 条，占比小但能补掉埋点与弹窗、Cookie 提示的漏网域名，对内存预算影响很小。
 - 同一档位内各分类文件互不重复：一条域名只归属档内优先级最高的分类。
 - 分类归属延续：构建前先取 `dist` 上一版全量档（2048）的分类文件作对照，域名沿用上一版所属分类；只有本版已没有任何该类源收录它时才按顺序重新判定。这样上游标签偶发变化（某天多挂一个 `tracking` 标签）不会让域名在两个文件之间来回搬移，客户端也不会忽多忽少。
 - 超出单类预算时，按「源可信度（`[source_priority]`）→ 被更多上游同时收录 → Tranco 热度 → 域名」排序截断；截断数量写入 `meta.json`。用 Tranco 热度替代纯字典序，是为了让预算切在低热度域名上：高热度域名出现在广告清单里，说明它是主流的广告/监测设施，漏拦影响面最大。
