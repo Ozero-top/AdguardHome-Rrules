@@ -212,6 +212,33 @@ categories = ["ads"]
 license = "见上游仓库"
 homepage = "https://oisd.nl/"
 
+# 1Hosts Lite：与 OISD 齐名的精编清单，体积小、误杀少，补 OISD Big 的盲区
+[[sources]]
+id = "1hosts-lite"
+name = "1Hosts Lite"
+url = "https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt"
+categories = ["ads"]
+license = "MPL-2.0"
+homepage = "https://github.com/badmojr/1Hosts"
+
+# Perflyst PiHoleBlocklist：电视/盒子端广告与遥测，通用清单基本不覆盖
+[[sources]]
+id = "perflyst-smarttv"
+name = "Perflyst SmartTV"
+url = "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt"
+categories = ["ads"]
+license = "见上游仓库"
+homepage = "https://github.com/Perflyst/PiHoleBlocklist"
+
+# 会话回放（Session Replay）埋点：录制用户点击与输入，通用广告清单不收录
+[[sources]]
+id = "perflyst-sessionreplay"
+name = "Perflyst SessionReplay"
+url = "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SessionReplay.txt"
+categories = ["tracking"]
+license = "见上游仓库"
+homepage = "https://github.com/Perflyst/PiHoleBlocklist"
+
 [[sources]]
 id = "hagezi-pro"
 name = "HaGeZi Multi Pro"
@@ -587,6 +614,9 @@ goodbye-ads-dns = 60
 goodbye-ads-domain = 60
 easylist = 55
 oisd-big = 55
+1hosts-lite = 50
+perflyst-sessionreplay = 50
+perflyst-smarttv = 45
 adrules-dns = 50
 xinggsf = 50
 home-dns-adblock = 40
