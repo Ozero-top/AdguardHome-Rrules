@@ -14,3 +14,12 @@
 # facebook.com：My-Ads-Rule 的 ||facebook.com^$third-party 被降级为整域拦截，
 # 导致 www.facebook.com 无法访问。ads/graph/api2/connect 等子域继续拦截。
 facebook.com
+
+# gvt2.com / gvt3.com / gvt2-cn.com：Google 的 CDN/分发根域（gvt1.com 同族）。
+# 上游 adg-base 把它们和一批 DGA 随机域名按字母序排在一起收录，属于误分类；
+# hagezi-popups、easylist、oisd-big、adrules-dns 等也跟着收录。
+# 根域交给 DNS 层整域拦截风险太大，只剔除根域；
+# beacons.gvt2.com、beacons.gvt3.com、e2c*.gcp.gvt2.com 等遥测子域继续拦截。
+gvt2.com
+gvt3.com
+gvt2-cn.com
