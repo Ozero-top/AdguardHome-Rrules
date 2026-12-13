@@ -410,7 +410,8 @@ homepage = "https://easylist.to/"
 [[sources]]
 id = "reg-114-ro"
 name = "ROList"
-url = "https://www.zoso.ro/pages/rolist.txt"
+# 原站 www.zoso.ro 已对非浏览器请求返回 403，改用 AdGuard 官方托管的同一份 ROList
+url = "https://filters.adtidy.org/android/filters/114_optimized.txt"
 categories = ["intl"]
 license = "见上游仓库"
 homepage = "https://www.zoso.ro"
