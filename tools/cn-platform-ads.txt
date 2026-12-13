@@ -27,6 +27,12 @@ mon.snssdk.com
 # 抖音 / 红果电商接口：商品推广位与电商 API，与正片播放无关，整域拦截
 ecombdapi.com
 
+# 快手联盟：广告 JS 分发。上游只收了 e.kuaishou.com 一侧，
+# gifshow.com 同族的 adjs 子域长期漏拦。
+# 注意不要动 apijs.*（接口 JS）和 harmonyos.gifshow.com（CNAME 到 apijs），
+# 那是正常业务，拦了会让快手系 App 功能异常。
+adjs-default-scd.gifshow.com
+
 # 淘宝 / 微信：广告点击统计、朋友圈广告上报
 t-adashx.ut.taobao.com
 shreport.weixin.qq.com
