@@ -152,9 +152,15 @@ def explain_change(tier, name, delta, cur, prev, deltas):
     prev_dropped = prev_info.get("dropped", {}).get(name, 0)
     truncated = now_dropped > 0
     if now_dropped != prev_dropped:
-        bits.append("预算截断 %+d 条" % (now_dropped - prev_dropped))
+        # 截断量本身是「超出预算没收录」的条数，直接写「截断 -437」
+        # 会被读成「少拦了 437 条」，方向正好相反，改成描述收录量的口径。
+        shift = prev_dropped - now_dropped
+        if shift > 0:
+            bits.append("预算多收 %d 条（截断量减少）" % shift)
+        else:
+            bits.append("预算少收 %d 条（截断量增加）" % -shift)
     elif truncated:
-        bits.append("已触及预算上限")
+        bits.append("已触及预算上限，超出部分未收录")
 
     # 只认同分类的源，避免拿无关源的波动来解释
     cand = [(abs(v["diff"] - delta), sid, v["diff"]) for sid, v in deltas.items()

@@ -2,9 +2,11 @@ name: build-rules
 
 on:
   schedule:
-    # 每 8 小时重建一次：UTC 01:30 / 09:30 / 17:30
-    # 对应北京时间 09:30 / 17:30 / 次日 01:30
-    - cron: "30 1,9,17 * * *"
+    # 目标是每 8 小时重建一次，但 GitHub 的 schedule 只是「尽力而为」：
+    # 高峰期排队延迟、负载高时整轮丢弃，实测 8 小时 cron 每天只跑 1 次。
+    # 改为每小时触发，由 interval 任务判断距上次构建是否满 8 小时，
+    # 未满就退出，被丢弃的计划点由后面的小时补上。
+    - cron: "30 * * * *"
   push:
     # 源清单或构建脚本变更时立即重建
     branches: [main]
@@ -28,7 +30,93 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  interval:
+    # 8 小时门控。schedule 每小时唤醒一次，只有距上次构建满 7.5 小时才继续，
+    # 未满直接退出（十几秒），把被 GitHub 丢弃的计划点交给后面的整点补上。
+    # push / 手动触发不走这道门。
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - name: 取上次构建时间
+        id: stamp
+        # 用缓存而不是 dist 上的 meta.json：规则内容没变时不会重推 dist，
+        # 那里的 generated_at 会一直停在旧值，门控就会每小时都放行。
+        uses: actions/cache/restore@v4
+        with:
+          path: last-build
+          key: last-build-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            last-build-
+
+      - name: 判断距上次构建是否满 8 小时
+        id: check
+        run: |
+          set -u
+          # 两个来源取较新的那个：
+          # 1) 缓存里的时间戳，记录 schedule 放行时刻（规则没变、没推 dist 时也有效）
+          # 2) dist 上 meta.json 的 generated_at，覆盖 push 触发的构建
+          # 只读 dist 会漏掉「规则无变化」的构建，只读缓存会漏掉 push 触发的构建。
+          cands=""
+          if [ -f last-build/stamp ]; then
+            cands="$cands $(cat last-build/stamp)"
+          fi
+          dist_stamp=$(curl -fsS --retry 2 --max-time 20 \
+            "https://raw.githubusercontent.com/${{ github.repository }}/dist/meta.json" \
+            | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" 2>/dev/null || true)
+          cands="$cands $dist_stamp"
+
+          last=""
+          last_epoch=0
+          for s in $cands; do
+            e=$(date -u -d "$s" +%s 2>/dev/null || echo 0)
+            if [ "$e" -gt "$last_epoch" ]; then
+              last="$s"
+              last_epoch="$e"
+            fi
+          done
+
+          if [ "$last_epoch" -eq 0 ]; then
+            echo "无可用上次构建时间，按到期处理"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          age=$(( $(date -u +%s) - last_epoch ))
+          echo "上次构建 $last，距今 $(( age / 3600 )) 小时 $(( age % 3600 / 60 )) 分"
+          if [ "$age" -ge 27000 ]; then
+            echo "已满 7.5 小时，开始构建"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "未满 7.5 小时，本次跳过（下个整点再查）"
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 记录本次构建时间
+        # 在放行时就记录，构建失败也按 8 小时后再试，避免上游异常时每小时重试刷 Issue
+        if: steps.check.outputs.due == 'true'
+        run: |
+          mkdir -p last-build
+          date -u +%Y-%m-%dT%H:%M:%SZ > last-build/stamp
+
+      - name: 保存时间戳
+        if: steps.check.outputs.due == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: last-build
+          key: last-build-${{ github.run_id }}-${{ github.run_attempt }}
+
   build:
+    needs: interval
+    # interval 在 push / 手动触发时会被跳过，而 needs 依赖被跳过时下游默认也跳过，
+    # 因此必须用 always() 打断这种级联，再按 result 判断：
+    # skipped = 非定时触发，直接构建；success = 定时到期，构建；其他（门控失败）不构建。
+    if: |
+      always() && (
+        needs.interval.result == 'skipped' ||
+        (needs.interval.result == 'success' && needs.interval.outputs.due == 'true')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
