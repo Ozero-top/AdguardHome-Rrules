@@ -102,6 +102,160 @@ def render_moves(cur_path, prev_path):
     return lines
 
 
+def diff_domains(cur_path, prev_path):
+    """逐档逐分类算出真实新增/移除的域名集合。
+
+    只报净增减不够用：用户看到「安全防护 -959」无法判断是上游下架、
+    预算截断变化还是跨类迁移，必须把实际域名差集摆出来。
+    """
+    cur_dir, prev_dir = Path(cur_path).parent, Path(prev_path).parent
+    cur = load(cur_path)
+    if not cur or not prev_dir.is_dir():
+        return {}
+    result = {}
+    for tier, info in cur.get("tiers", {}).items():
+        result[tier] = {}
+        for name in info.get("files", {}):
+            new = load_tier_domains(cur_dir, tier, name)
+            old = load_tier_domains(prev_dir, tier, name)
+            if new is None or old is None:
+                continue
+            result[tier][name] = {"added": new - old, "removed": old - new}
+    return result
+
+
+def source_deltas(cur, prev):
+    """各上游源本版与上版的域名数差值，附带所属分类。"""
+    prev_sources = (prev or {}).get("sources", {})
+    deltas = {}
+    for sid, info in cur.get("sources", {}).items():
+        before = prev_sources.get(sid, {}).get("domains")
+        if before is None:
+            continue
+        diff = info.get("domains", 0) - before
+        if diff:
+            deltas[sid] = {"diff": diff, "categories": info.get("categories") or []}
+    return deltas
+
+
+def explain_change(tier, name, delta, cur, prev, deltas):
+    """给出一条分类增减的成因判断。
+
+    优先用「同分类上游源的域名差」归因：sources 里带 categories，
+    能定位到具体是哪个源增减；预算截断会让分类条数不随上游变化，
+    因此两条线索都要给出。
+    """
+    bits = []
+    info = cur["tiers"][tier]
+    prev_info = (prev or {}).get("tiers", {}).get(tier, {})
+    now_dropped = info.get("dropped", {}).get(name, 0)
+    prev_dropped = prev_info.get("dropped", {}).get(name, 0)
+    truncated = now_dropped > 0
+    if now_dropped != prev_dropped:
+        bits.append("预算截断 %+d 条" % (now_dropped - prev_dropped))
+    elif truncated:
+        bits.append("已触及预算上限")
+
+    # 只认同分类的源，避免拿无关源的波动来解释
+    cand = [(abs(v["diff"] - delta), sid, v["diff"]) for sid, v in deltas.items()
+            if name in v["categories"]]
+    # 增减方向必须一致：分类减了却归因到某个增加的源，读者无法理解
+    same_dir = [x for x in cand if (x[2] < 0) == (delta < 0)] or cand
+    same_dir.sort()
+    picked = [x for x in same_dir if x[0] <= max(3, abs(delta) * 0.1)][:3] or same_dir[:2]
+    for _gap, sid, value in picked:
+        bits.append("`%s` %+d" % (sid, value))
+
+    if not bits:
+        bits.append("上游规则增删" if delta else "跨类迁移或排序变化")
+    return "；".join(bits)
+
+
+def render_change_table(diffs, cur, prev):
+    """逐分类列出新增、移除条数与成因。"""
+    if not diffs:
+        return []
+    deltas = source_deltas(cur, prev)
+    lines = ["### 变更原因", "",
+             "| 档位 | 分类 | 本版 | 增减 | 新增 | 移除 | 原因 |",
+             "|---|---|---|---|---|---|---|"]
+    for tier in sorted(cur.get("tiers", {}), key=int):
+        info = cur["tiers"][tier]
+        prev_files = (prev or {}).get("tiers", {}).get(tier, {}).get("files", {})
+        for name, count in info.get("files", {}).items():
+            before = prev_files.get(name)
+            if before is None:
+                continue
+            delta = count - before
+            item = diffs.get(tier, {}).get(name) or {}
+            added = len(item.get("added") or ())
+            removed = len(item.get("removed") or ())
+            if delta == 0 and added == 0 and removed == 0:
+                continue
+            lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+                TIER_LABEL.get(tier, tier), CATEGORY_LABEL.get(name, name),
+                fmt(count), delta, fmt(added), fmt(removed),
+                explain_change(tier, name, delta, cur, prev, deltas)))
+    return lines if len(lines) > 3 else []
+
+
+def render_domain_samples(diffs, cur):
+    """最大档位的域名增减示例，便于核对具体是哪批域名。"""
+    tiers = cur.get("tiers", {})
+    if not tiers or not diffs:
+        return []
+    tier = max(tiers, key=int)
+    if tier not in diffs:
+        return []
+    added, removed = set(), set()
+    for item in diffs[tier].values():
+        added |= item.get("added") or set()
+        removed |= item.get("removed") or set()
+    # 同一域名在 A 类移除、B 类新增属于跨类迁移，两边都出现，
+    # 直接取并集会把它同时算成「新增」和「移除」，先扣掉。
+    moved = added & removed
+    added -= moved
+    removed -= moved
+    lines = ["### 域名增减明细（%s 档）" % TIER_LABEL.get(tier, tier), ""]
+    if added:
+        sample = sorted(added)[:12]
+        lines.append("- 新增 %s 个，示例：%s" % (
+            fmt(len(added)), "、".join("`%s`" % s for s in sample)))
+    if removed:
+        sample = sorted(removed)[:12]
+        lines.append("- 移除 %s 个，示例：%s" % (
+            fmt(len(removed)), "、".join("`%s`" % s for s in sample)))
+    if moved:
+        lines.append("- 另有 %s 个域名只是换了分类文件，仍在拦截范围内。" % fmt(len(moved)))
+    if not added and not removed and not moved:
+        lines.append("- 无域名级增减。")
+    return lines
+
+
+def render_maintenance_diff(cur, prev):
+    """维护清单的显式变更：这些改动直接影响拦不拦，必须单独说明。"""
+    if not prev:
+        return []
+    lines = []
+    for key, label in (("protected_roots", "免拦根域"),
+                       ("protected_domains", "免拦域名"),
+                       ("force_block_domains", "强制拦截")):
+        old = set(prev.get(key) or [])
+        new = set(cur.get(key) or [])
+        add, remove = new - old, old - new
+        if not add and not remove:
+            continue
+        parts = []
+        if add:
+            parts.append("新增 %s" % "、".join("`%s`" % s for s in sorted(add)))
+        if remove:
+            parts.append("移除 %s" % "、".join("`%s`" % s for s in sorted(remove)))
+        lines.append("- %s：%s。" % (label, "；".join(parts)))
+    if not lines:
+        return []
+    return ["### 维护清单变更", ""] + lines
+
+
 def render_tiers(cur, prev):
     lines = ["### 档位明细", "", "| 档位 | 分类 | 本版 | 较上版 |", "|---|---|---|---|"]
     prev_tiers = (prev or {}).get("tiers", {})
@@ -199,6 +353,19 @@ def main():
     moves = render_moves(cur_path, prev_path)
     if moves:
         lines += moves
+        lines += [""]
+    diffs = diff_domains(cur_path, prev_path)
+    change_table = render_change_table(diffs, cur, prev)
+    if change_table:
+        lines += change_table
+        lines += [""]
+    samples = render_domain_samples(diffs, cur)
+    if samples:
+        lines += samples
+        lines += [""]
+    maint = render_maintenance_diff(cur, prev)
+    if maint:
+        lines += maint
         lines += [""]
     lines += render_sources(cur, prev)
     lines += [""]
