@@ -10,3 +10,10 @@
 #   3. 每次新增请附一行注释说明依据。
 
 gw.alicdn.com
+
+# pnewsapp.tc.qq.com：腾讯新闻图片 CDN 的 CNAME 调度跳板，不是广告设施。
+# 解析链：inews.gtimg.com -> pnewsapp.tc.qq.com -> inews.gtimg.mid.tdnsv6.com -> 真实 IP。
+# www.qq.com 首页有 212 处引用 inews.gtimg.com（含 17 个 <img> 标签），
+# 拦掉这一跳会让整站图片全部空白。来源：goodbye-ads-dns 的 ||pnewsapp.tc.qq.com^。
+# 只放行这一跳，其它 tc.qq.com 广告子域（wxsnsad、adsmind、vmindhls 等）继续拦截。
+pnewsapp.tc.qq.com
