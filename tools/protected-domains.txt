@@ -38,6 +38,14 @@ haohuo.snssdk.com
 open.snssdk.com
 open.isnssdk.com
 
+# 抖音/抖音商城业务接口，被上游归入广告误标（均有真实 A 记录、CNAME 到 bytedns1 调度）：
+#   i.snssdk.com       信息流/推荐接口，商城首页数据源之一
+#   ib.snssdk.com      业务接口（登录与页面初始化会调）
+#   abtest-ch.snssdk.com AB 实验接口，拦掉影响功能灰度
+i.snssdk.com
+ib.snssdk.com
+abtest-ch.snssdk.com
+
 # tysdk.95516.com：云闪付 App 的统一推广/活动 SDK（tysdk = 统一 SDK），
 # 被上游归入 ads。拦掉后云闪付里的活动广告位整块空白。仅放行该主机。
 tysdk.95516.com
