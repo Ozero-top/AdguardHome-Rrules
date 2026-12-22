@@ -49,3 +49,12 @@ abtest-ch.snssdk.com
 # tysdk.95516.com：云闪付 App 的统一推广/活动 SDK（tysdk = 统一 SDK），
 # 被上游归入 ads。拦掉后云闪付里的活动广告位整块空白。仅放行该主机。
 tysdk.95516.com
+
+# 字节 zijieapi 基础服务，被上游归入广告误标。AGH 实时日志显示抖音商城 App
+# （192.168.100.251）在持续重试这些域名（mssdk 163 次 / vcs 49 次 / polaris 18 次）：
+#   mssdk.zijieapi.com   商城首页/活动 SDK，重试最频繁，拦掉首页白屏
+#   vcs.zijieapi.com     内容服务，首页素材与登录页依赖
+#   polaris.zijieapi.com 服务发现（寻址），App 启动与接口调用依赖
+mssdk.zijieapi.com
+vcs.zijieapi.com
+polaris.zijieapi.com
