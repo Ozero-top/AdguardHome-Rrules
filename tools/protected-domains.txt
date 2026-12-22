@@ -28,7 +28,16 @@ ecombdapi.com
 #   aweme.snssdk.com  抖音主 API（hagezi-pro 收录；douyin-lite 自己也把它列为业务域名做 MITM）
 #   is.snssdk.com     开放平台/小程序交易服务（抖音官方文档明确：被拦截会导致交易模板白屏）
 #   haohuo.snssdk.com 好货（抖音商城）接口（goodbye-ads-dns 收录）
-# 只放行这三个主机，snssdk 的广告/日志子域（mon、log、toblog 等）继续拦截。
+# 只放行这些主机，snssdk 的广告/日志子域（mon、log、toblog 等）继续拦截。
 aweme.snssdk.com
 is.snssdk.com
 haohuo.snssdk.com
+
+# 抖音开放平台授权接口：抖音商城跳转抖音登录走 OAuth 回调（open.snssdk.com 及其边缘
+# 节点 open.isnssdk.com），被 hagezi-pro 等上游整机收录。拦掉后点登录跳转失败。
+open.snssdk.com
+open.isnssdk.com
+
+# tysdk.95516.com：云闪付 App 的统一推广/活动 SDK（tysdk = 统一 SDK），
+# 被上游归入 ads。拦掉后云闪付里的活动广告位整块空白。仅放行该主机。
+tysdk.95516.com
