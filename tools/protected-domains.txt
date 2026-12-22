@@ -46,9 +46,12 @@ i.snssdk.com
 ib.snssdk.com
 abtest-ch.snssdk.com
 
-# tysdk.95516.com：云闪付 App 的统一推广/活动 SDK（tysdk = 统一 SDK），
-# 被上游归入 ads。拦掉后云闪付里的活动广告位整块空白。仅放行该主机。
-tysdk.95516.com
+# 云闪付（中国银联）整域放行：用户要求放行所有云闪付相关域名。
+# 95516.com 云闪付 App 主域；cup.com.cn / unionpay.com 银联业务域。
+# 注意 unionpay-security.com、unionpay-verified.com 是仿冒钓鱼域，保持拦截。
+95516.com
+cup.com.cn
+unionpay.com
 
 # 字节 zijieapi 基础服务，被上游归入广告误标。AGH 实时日志显示抖音商城 App
 # （192.168.100.251）在持续重试这些域名（mssdk 163 次 / vcs 49 次 / polaris 18 次）：
