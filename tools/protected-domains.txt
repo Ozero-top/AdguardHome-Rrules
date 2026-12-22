@@ -68,3 +68,7 @@ tnc3-aliec1.zijieapi.com
 tnc3-aliec2.zijieapi.com
 tnc3-alisc1.zijieapi.com
 tnc3-bjlgy.zijieapi.com
+
+# log-klink.zijieapi.com：抖音商城实测必需（用户加白名单后恢复正常），
+# 名称带 log 但被 App 当作初始化链路的一环。仅放行该主机。
+log-klink.zijieapi.com
