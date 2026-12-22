@@ -17,3 +17,18 @@ gw.alicdn.com
 # 拦掉这一跳会让整站图片全部空白。来源：goodbye-ads-dns 的 ||pnewsapp.tc.qq.com^。
 # 只放行这一跳，其它 tc.qq.com 广告子域（wxsnsad、adsmind、vmindhls 等）继续拦截。
 pnewsapp.tc.qq.com
+
+# ecombdapi.com：抖音电商的 API 根域（上海格物致品网络科技备案，抖音商城/抖店后端）。
+# 抖音商城、抖店、百应、联盟精选的接口都走这里，例如 lianmengapi.ecombdapi.com ->
+# ecom3-normal-lq / ec3-core-lf 等。此前被 tools/cn-platform-ads.txt 整域拦截，
+# 打开抖音商城后接口全失败，页面空白。
+ecombdapi.com
+
+# 抖音核心业务接口，被上游列为广告属误标：
+#   aweme.snssdk.com  抖音主 API（hagezi-pro 收录；douyin-lite 自己也把它列为业务域名做 MITM）
+#   is.snssdk.com     开放平台/小程序交易服务（抖音官方文档明确：被拦截会导致交易模板白屏）
+#   haohuo.snssdk.com 好货（抖音商城）接口（goodbye-ads-dns 收录）
+# 只放行这三个主机，snssdk 的广告/日志子域（mon、log、toblog 等）继续拦截。
+aweme.snssdk.com
+is.snssdk.com
+haohuo.snssdk.com
