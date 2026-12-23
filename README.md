@@ -86,11 +86,11 @@ https://cdn.jsdelivr.net/gh/Ozero-top/AdguardHome-Rrules@dist/manual/nsfw.txt
 
 | 档位 | 分类文件 | 实测条数 |
 |---|---|---|
-| 512（512MB 内存） | security 15000、chinese 60000、tracking 1754、ads 60000 | 136,754 |
-| 1024（1GB 内存） | security 15000、chinese 120000、tracking 1754、ads 120000、annoyances 412 | 257,166 |
-| 2048（2GB 及以上） | security 135662、chinese 248705、tracking 1754、ads 199083、annoyances 412、intl 3692 | 589,308 |
+| 512（512MB 内存） | security 15000、chinese 60000、tracking 1756、ads 60000 | 136,756 |
+| 1024（1GB 内存） | security 15000、chinese 120000、tracking 1756、ads 120000、annoyances 412 | 257,168 |
+| 2048（2GB 及以上） | security 135663、chinese 248803、tracking 1756、ads 199253、annoyances 412、intl 3760 | 589,647 |
 
-> 数据更新于 2026-12-23 01:06（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
+> 数据更新于 2026-12-23 10:46（北京时间），每次构建自动同步；历史增减见 [Releases](https://github.com/Ozero-top/AdguardHome-Rrules/releases)。
 
 - `intl`（外语/地区专项）只进 2048 档：来自 AdGuard for Android 预置的语言分区清单，只收录实测能抽出新增域名的 30 条，512MB/1GB 设备内存占用不受影响。
 - `tracking` 三档全有，`annoyances` 从 1GB 档起收录：这两类全量分别只有约 1700 条和 400 条，占比小但能补掉埋点与弹窗、Cookie 提示的漏网域名，对内存预算影响很小。
