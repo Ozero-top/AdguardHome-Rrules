@@ -47,3 +47,6 @@ ads.weibo.cn
 ad.weibo.cn
 ads.toutiao.com
 sinaads.sina.com.cn
+
+# WiFi万能钥匙：广告 feeds 接口（cds.wifi188.com/feeds.sec 下发广告数据）
+wifi188.com
