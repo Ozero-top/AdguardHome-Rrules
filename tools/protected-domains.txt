@@ -75,3 +75,7 @@ tnc3-bjlgy.zijieapi.com
 # log-klink.zijieapi.com：抖音商城实测必需（用户加白名单后恢复正常），
 # 名称带 log 但被 App 当作初始化链路的一环。仅放行该主机。
 log-klink.zijieapi.com
+
+# 淘宝 AI 助手（问大家/淘宝问问）业务接口，被上游归入广告误标。拦掉后 ai.taobao.com 打不开。
+ai.taobao.com
+ai.m.taobao.com
