@@ -247,6 +247,14 @@ categories = ["ads", "chinese"]
 license = "见上游仓库"
 homepage = "https://github.com/abclq/home-dns-adblock"
 
+[[sources]]
+id = "hyper-adrules"
+name = "HyperADRules Ads"
+url = "https://github.com/Lynricsy/HyperADRules/releases/latest/download/hyper_adrules_ads_adguard.txt"
+categories = ["ads"]
+license = "见上游仓库"
+homepage = "https://github.com/Lynricsy/HyperADRules"
+
 # 国内 App 专项瘦身规则：k6nfmm7dbr-commits 的 douyin-lite / hongguo-lite / wechat-lite
 # 三个仓库已被上游删除（404），于 2026-12-26 移除，避免构建持续失败。
 [[sources]]
@@ -581,6 +589,7 @@ perflyst-sessionreplay = 50
 adrules-dns = 50
 xinggsf = 50
 home-dns-adblock = 40
+hyper-adrules = 40
 heidai-filters = 40
 heidai-filters-lite = 35
 my-ads-rule = 30
