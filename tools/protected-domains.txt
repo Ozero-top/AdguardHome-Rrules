@@ -79,3 +79,22 @@ log-klink.zijieapi.com
 # 淘宝 AI 助手（问大家/淘宝问问）业务接口，被上游归入广告误标。拦掉后 ai.taobao.com 打不开。
 ai.taobao.com
 ai.m.taobao.com
+
+# HyperADRules 源混入的知名平台业务域名，拦了会误杀（微信/淘宝/京东/QQ 网络异常）：
+#   dns.weixin.qq.com(.cn) 微信域名解析服务
+#   amdcopen.m.taobao.com  阿里移动调度中心 AMDC
+#   dns.jd.com             京东 DNS 调度
+#   img-x.jd.com           京东图片 CDN
+#   janapi.jd.com          京东接口
+#   im-x.jd.com            京东 IM
+#   activeqq.3g.qq.com     QQ 活跃接口
+#   api.youtu.qq.com       腾讯优图 AI 接口
+dns.weixin.qq.com
+dns.weixin.qq.com.cn
+amdcopen.m.taobao.com
+dns.jd.com
+img-x.jd.com
+janapi.jd.com
+im-x.jd.com
+activeqq.3g.qq.com
+api.youtu.qq.com
