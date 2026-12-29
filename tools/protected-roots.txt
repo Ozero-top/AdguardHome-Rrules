@@ -26,3 +26,5 @@ gvt2-cn.com
 
 # 夸克网盘免拦
 pan.quark.cn
+# 淘宝
+mclick.simba.taobao.com
