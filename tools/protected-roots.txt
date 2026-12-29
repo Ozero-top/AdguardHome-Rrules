@@ -23,3 +23,6 @@ facebook.com
 gvt2.com
 gvt3.com
 gvt2-cn.com
+
+# 夸克网盘免拦
+pan.quark.cn
