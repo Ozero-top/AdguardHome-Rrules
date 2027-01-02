@@ -1,0 +1,924 @@
+{
+  "version": "20270102",
+  "generated_at": "2027-01-02T08:23:27Z",
+  "blocked_total": 935918,
+  "allow_total": 426,
+  "allow_removed": 115,
+  "ad_roots_added": 0,
+  "protected_domains": [
+    "95516.com",
+    "abtest-ch.snssdk.com",
+    "activeqq.3g.qq.com",
+    "ai.m.taobao.com",
+    "ai.taobao.com",
+    "amdcopen.m.taobao.com",
+    "api.youtu.qq.com",
+    "aweme.snssdk.com",
+    "cup.com.cn",
+    "dns.jd.com",
+    "dns.weixin.qq.com",
+    "dns.weixin.qq.com.cn",
+    "ecombdapi.com",
+    "gw.alicdn.com",
+    "haohuo.snssdk.com",
+    "i.snssdk.com",
+    "ib.snssdk.com",
+    "im-x.jd.com",
+    "img-x.jd.com",
+    "is.snssdk.com",
+    "janapi.jd.com",
+    "log-klink.zijieapi.com",
+    "mssdk.zijieapi.com",
+    "open.isnssdk.com",
+    "open.snssdk.com",
+    "pnewsapp.tc.qq.com",
+    "polaris.zijieapi.com",
+    "tnc0-aliec2.zijieapi.com",
+    "tnc0-alisc1.zijieapi.com",
+    "tnc0-bjlgy.zijieapi.com",
+    "tnc3-aliec1.zijieapi.com",
+    "tnc3-aliec2.zijieapi.com",
+    "tnc3-alisc1.zijieapi.com",
+    "tnc3-bjlgy.zijieapi.com",
+    "unionpay.com",
+    "vcs.zijieapi.com"
+  ],
+  "protected_removed": 35,
+  "protected_roots": [
+    "facebook.com",
+    "gvt2-cn.com",
+    "gvt2.com",
+    "gvt3.com",
+    "mclick.simba.taobao.com",
+    "pan.quark.cn"
+  ],
+  "protected_roots_removed": 5,
+  "force_block_domains": [
+    "ads.pinterest.com",
+    "metrics.icloud.com"
+  ],
+  "force_block_overrode": 2,
+  "agg_roots_added": 0,
+  "agg_candidates_total": 65,
+  "agg_candidates_sample": [
+    "adobedemosystem.com",
+    "adobesandbox.com",
+    "adobevlab.com",
+    "algomoneo.com",
+    "americanexpress.co.uk",
+    "anunciojuridico.com.br",
+    "applabs.live",
+    "bump-enabling-research.org",
+    "cabe.shop",
+    "dealshopa.com",
+    "eccocar.com",
+    "eloquademos.com",
+    "elqsandbox.com",
+    "empresa-br.com",
+    "enautics.com",
+    "epiqnotification.com",
+    "epoise.com",
+    "focalink.com",
+    "goldfishss.com",
+    "groc.press",
+    "happ.social",
+    "headlines.pw",
+    "ignite.technology",
+    "informaengage.com",
+    "inhaabit.com",
+    "innovatedating.com",
+    "insights.md",
+    "lplnow.com",
+    "m-shop.me",
+    "mingle.com",
+    "moethennessy.com",
+    "mse-raven.com",
+    "mywd.com",
+    "offeroshop.com",
+    "olladeals.com",
+    "onofficeom.com",
+    "openapp.link",
+    "osdn.com",
+    "pamo-design.com",
+    "pandasuite.io",
+    "piwiksandbox.com",
+    "primeshopers.com",
+    "queroevoluir.com.br",
+    "reformadigital.org",
+    "relationshipone.com",
+    "ricoh.ch",
+    "rottne.com",
+    "shadeprodigital.com",
+    "siemensplmevents.com",
+    "stape.dev"
+  ],
+  "stability_kept": 4879,
+  "tiers": {
+    "512": {
+      "files": {
+        "security": 15000,
+        "chinese": 60000,
+        "tracking": 1805,
+        "ads": 60000
+      },
+      "total": 136805,
+      "dropped": {
+        "security": 127568,
+        "chinese": 202701,
+        "ads": 152906
+      }
+    },
+    "1024": {
+      "files": {
+        "security": 15000,
+        "chinese": 120000,
+        "tracking": 1805,
+        "ads": 120000,
+        "annoyances": 397
+      },
+      "total": 257202,
+      "dropped": {
+        "security": 127568,
+        "chinese": 142699,
+        "ads": 92770
+      }
+    },
+    "2048": {
+      "files": {
+        "security": 140223,
+        "chinese": 251913,
+        "tracking": 1805,
+        "ads": 200762,
+        "annoyances": 397,
+        "intl": 3842
+      },
+      "total": 598942,
+      "dropped": {}
+    }
+  },
+  "sources": {
+    "adg-base": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_Base/filter.txt",
+      "bytes": 8493494,
+      "lines": 177113,
+      "domains": 70593,
+      "allow": 27,
+      "effective_rate": 0.3986,
+      "categories": [
+        "ads"
+      ]
+    },
+    "adg-spyware": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_3_Spyware/filter.txt",
+      "bytes": 6035003,
+      "lines": 189842,
+      "domains": 132608,
+      "allow": 15,
+      "effective_rate": 0.6985,
+      "categories": [
+        "tracking"
+      ]
+    },
+    "hagezi-popupads": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/popupads.txt",
+      "bytes": 1602163,
+      "lines": 74979,
+      "domains": 74965,
+      "allow": 0,
+      "effective_rate": 0.9998,
+      "categories": [
+        "annoyances"
+      ]
+    },
+    "adg-annoyances": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_14_Annoyances/filter.txt",
+      "bytes": 4786999,
+      "lines": 72896,
+      "domains": 904,
+      "allow": 3,
+      "effective_rate": 0.0124,
+      "categories": [
+        "annoyances"
+      ]
+    },
+    "adg-annoy-cookies": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_18_Annoyances_Cookies/filter.txt",
+      "bytes": 1821803,
+      "lines": 26389,
+      "domains": 197,
+      "allow": 2,
+      "effective_rate": 0.0075,
+      "categories": [
+        "annoyances"
+      ]
+    },
+    "adg-annoy-popups": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_19_Annoyances_Popups/filter.txt",
+      "bytes": 1566497,
+      "lines": 25183,
+      "domains": 425,
+      "allow": 1,
+      "effective_rate": 0.0169,
+      "categories": [
+        "annoyances"
+      ]
+    },
+    "adg-chinese": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt",
+      "bytes": 757354,
+      "lines": 21882,
+      "domains": 5980,
+      "allow": 11,
+      "effective_rate": 0.2733,
+      "categories": [
+        "chinese",
+        "ads"
+      ]
+    },
+    "adg-mobile": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_11_Mobile/filter.txt",
+      "bytes": 656632,
+      "lines": 10248,
+      "domains": 971,
+      "allow": 2,
+      "effective_rate": 0.0948,
+      "categories": [
+        "ads",
+        "annoyances"
+      ]
+    },
+    "easylist": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easylist.txt",
+      "bytes": 2299081,
+      "lines": 88430,
+      "domains": 55781,
+      "allow": 0,
+      "effective_rate": 0.6308,
+      "categories": [
+        "ads"
+      ]
+    },
+    "easyprivacy": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easyprivacy.txt",
+      "bytes": 1460474,
+      "lines": 54848,
+      "domains": 44633,
+      "allow": 4,
+      "effective_rate": 0.8138,
+      "categories": [
+        "tracking"
+      ]
+    },
+    "xinggsf": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt",
+      "bytes": 28459,
+      "lines": 1254,
+      "domains": 84,
+      "allow": 1,
+      "effective_rate": 0.067,
+      "categories": [
+        "chinese",
+        "ads"
+      ]
+    },
+    "heidai-filters": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockfilters.txt",
+      "bytes": 5998990,
+      "lines": 102787,
+      "domains": 595,
+      "allow": 3,
+      "effective_rate": 0.0058,
+      "categories": [
+        "ads"
+      ]
+    },
+    "heidai-filters-lite": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockfilterslite.txt",
+      "bytes": 3024328,
+      "lines": 43054,
+      "domains": 162,
+      "allow": 1,
+      "effective_rate": 0.0038,
+      "categories": [
+        "ads"
+      ]
+    },
+    "hostlist-dns": {
+      "status": "ok",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
+      "bytes": 5154329,
+      "lines": 213814,
+      "domains": 213025,
+      "allow": 184,
+      "effective_rate": 0.9963,
+      "categories": [
+        "ads"
+      ]
+    },
+    "hostlist-adaway": {
+      "status": "ok",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
+      "bytes": 243130,
+      "lines": 10597,
+      "domains": 6540,
+      "allow": 0,
+      "effective_rate": 0.6172,
+      "categories": [
+        "ads"
+      ]
+    },
+    "hostlist-tracking": {
+      "status": "ok",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_3.txt",
+      "bytes": 69846,
+      "lines": 3565,
+      "domains": 3556,
+      "allow": 0,
+      "effective_rate": 0.9975,
+      "categories": [
+        "tracking"
+      ]
+    },
+    "hostlist-malware": {
+      "status": "ok",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
+      "bytes": 356242,
+      "lines": 13127,
+      "domains": 13117,
+      "allow": 0,
+      "effective_rate": 0.9992,
+      "categories": [
+        "security"
+      ]
+    },
+    "hagezi-tif-mini": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.mini.txt",
+      "bytes": 2768186,
+      "lines": 129762,
+      "domains": 129681,
+      "allow": 0,
+      "effective_rate": 0.9994,
+      "categories": [
+        "security"
+      ]
+    },
+    "adrules-dns": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
+      "bytes": 5641112,
+      "lines": 234964,
+      "domains": 234511,
+      "allow": 0,
+      "effective_rate": 0.9981,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "antiad": {
+      "status": "ok",
+      "url": "https://anti-ad.net/easylist.txt",
+      "bytes": 2247168,
+      "lines": 102820,
+      "domains": 102614,
+      "allow": 106,
+      "effective_rate": 0.998,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "awavenue": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
+      "bytes": 24756,
+      "lines": 1041,
+      "domains": 1020,
+      "allow": 0,
+      "effective_rate": 0.9798,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "goodbye-ads-dns": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/dns.txt",
+      "bytes": 2853224,
+      "lines": 122013,
+      "domains": 121759,
+      "allow": 0,
+      "effective_rate": 0.9979,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "oisd-big": {
+      "status": "ok",
+      "url": "https://big.oisd.nl/",
+      "bytes": 4780203,
+      "lines": 212519,
+      "domains": 212507,
+      "allow": 0,
+      "effective_rate": 0.9999,
+      "categories": [
+        "ads"
+      ]
+    },
+    "1hosts-lite": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt",
+      "bytes": 2347853,
+      "lines": 102276,
+      "domains": 102238,
+      "allow": 0,
+      "effective_rate": 0.9996,
+      "categories": [
+        "ads"
+      ]
+    },
+    "perflyst-smarttv": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt",
+      "bytes": 16594,
+      "lines": 631,
+      "domains": 497,
+      "allow": 0,
+      "effective_rate": 0.7876,
+      "categories": [
+        "ads"
+      ]
+    },
+    "perflyst-sessionreplay": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SessionReplay.txt",
+      "bytes": 387,
+      "lines": 25,
+      "domains": 24,
+      "allow": 0,
+      "effective_rate": 0.96,
+      "categories": [
+        "tracking"
+      ]
+    },
+    "hagezi-pro": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt",
+      "bytes": 5555386,
+      "lines": 239977,
+      "domains": 239908,
+      "allow": 0,
+      "effective_rate": 0.9997,
+      "categories": [
+        "ads"
+      ]
+    },
+    "shadowrocket-startup-ad": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/jiahuawen750-pixel/shadowrocket-rules/main/startup-ad.sgmodule",
+      "bytes": 7938,
+      "lines": 288,
+      "domains": 120,
+      "allow": 0,
+      "effective_rate": 0.4167,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "home-dns-adblock": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns-full.txt",
+      "bytes": 25975,
+      "lines": 1071,
+      "domains": 1061,
+      "allow": 0,
+      "effective_rate": 0.9907,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "hyper-adrules": {
+      "status": "ok",
+      "url": "https://github.com/Lynricsy/HyperADRules/releases/latest/download/hyper_adrules_ads_adguard.txt",
+      "bytes": 3889195,
+      "lines": 173578,
+      "domains": 168737,
+      "allow": 0,
+      "effective_rate": 0.9721,
+      "categories": [
+        "ads"
+      ]
+    },
+    "my-ads-rule": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/DickaHandsome/My-Ads-Rule/main/MyRule.txt",
+      "bytes": 9500,
+      "lines": 496,
+      "domains": 474,
+      "allow": 0,
+      "effective_rate": 0.9556,
+      "categories": [
+        "ads"
+      ]
+    },
+    "halflife": {
+      "status": "ok",
+      "url": "https://adguard.yojigen.tech/HalfLifeList.txt",
+      "bytes": 599819,
+      "lines": 20930,
+      "domains": 4992,
+      "allow": 13,
+      "effective_rate": 0.2385,
+      "categories": [
+        "ads",
+        "chinese"
+      ]
+    },
+    "hagezi-nsfw": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt",
+      "bytes": 5933896,
+      "lines": 313815,
+      "domains": 313800,
+      "allow": 0,
+      "effective_rate": 1.0,
+      "categories": [
+        "adult"
+      ]
+    },
+    "reg-1-ru": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/1_optimized.txt",
+      "bytes": 363459,
+      "lines": 6909,
+      "domains": 867,
+      "allow": 1,
+      "effective_rate": 0.1255,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-6-de": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/6_optimized.txt",
+      "bytes": 300544,
+      "lines": 5081,
+      "domains": 159,
+      "allow": 8,
+      "effective_rate": 0.0313,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-7-ja": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/7_optimized.txt",
+      "bytes": 749495,
+      "lines": 12565,
+      "domains": 373,
+      "allow": 0,
+      "effective_rate": 0.0297,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-8-nl": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/8_optimized.txt",
+      "bytes": 96208,
+      "lines": 2006,
+      "domains": 70,
+      "allow": 1,
+      "effective_rate": 0.0349,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-9-es": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/9_optimized.txt",
+      "bytes": 336897,
+      "lines": 5858,
+      "domains": 172,
+      "allow": 0,
+      "effective_rate": 0.0294,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-16-fr": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/16_optimized.txt",
+      "bytes": 226923,
+      "lines": 4957,
+      "domains": 1299,
+      "allow": 3,
+      "effective_rate": 0.2621,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-23-uk": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/23_optimized.txt",
+      "bytes": 211731,
+      "lines": 5389,
+      "domains": 1609,
+      "allow": 0,
+      "effective_rate": 0.2986,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-102-id": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/subscriptions/abpindo.txt",
+      "bytes": 320506,
+      "lines": 10459,
+      "domains": 407,
+      "allow": 0,
+      "effective_rate": 0.0389,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-105-cs": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/tomasko126/easylistczechandslovak/master/filters.txt",
+      "bytes": 21995,
+      "lines": 681,
+      "domains": 94,
+      "allow": 0,
+      "effective_rate": 0.138,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-106-nl": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easylistdutch.txt",
+      "bytes": 69616,
+      "lines": 1584,
+      "domains": 56,
+      "allow": 0,
+      "effective_rate": 0.0354,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-107-de": {
+      "status": "ok",
+      "url": "https://easylist.to/easylistgermany/easylistgermany.txt",
+      "bytes": 284058,
+      "lines": 6098,
+      "domains": 312,
+      "allow": 0,
+      "effective_rate": 0.0512,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-111-lv": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt",
+      "bytes": 16425,
+      "lines": 476,
+      "domains": 39,
+      "allow": 0,
+      "effective_rate": 0.0819,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-113-fr": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/liste_fr.txt",
+      "bytes": 449482,
+      "lines": 14869,
+      "domains": 6694,
+      "allow": 0,
+      "effective_rate": 0.4502,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-114-ro": {
+      "status": "ok",
+      "url": "https://filters.adtidy.org/android/filters/114_optimized.txt",
+      "bytes": 26533,
+      "lines": 591,
+      "domains": 119,
+      "allow": 0,
+      "effective_rate": 0.2014,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-124-pt": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easylistportuguese.txt",
+      "bytes": 75774,
+      "lines": 1750,
+      "domains": 62,
+      "allow": 0,
+      "effective_rate": 0.0354,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-202-th": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/easylist-thailand/easylist-thailand/master/subscription/easylist-thailand.txt",
+      "bytes": 48312,
+      "lines": 1653,
+      "domains": 626,
+      "allow": 0,
+      "effective_rate": 0.3787,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-203-hu": {
+      "status": "ok",
+      "url": "https://filters.hufilter.hu/hufilter-adguard.txt",
+      "bytes": 97733,
+      "lines": 2284,
+      "domains": 143,
+      "allow": 0,
+      "effective_rate": 0.0626,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-206-it": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/gioxx/xfiles/master/filtri.txt",
+      "bytes": 160979,
+      "lines": 4867,
+      "domains": 271,
+      "allow": 1,
+      "effective_rate": 0.0557,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-212-ru": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/cntblock.txt",
+      "bytes": 83917,
+      "lines": 1954,
+      "domains": 533,
+      "allow": 0,
+      "effective_rate": 0.2728,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-214-vi": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/abpvn/abpvn/master/filter/abpvn_adguard.txt",
+      "bytes": 55235,
+      "lines": 1227,
+      "domains": 73,
+      "allow": 0,
+      "effective_rate": 0.0595,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-216-pl": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/MajkiIT/polish-ads-filter/master/polish-adblock-filters/adblock.txt",
+      "bytes": 345661,
+      "lines": 6166,
+      "domains": 301,
+      "allow": 2,
+      "effective_rate": 0.0488,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-218-et": {
+      "status": "ok",
+      "url": "https://ubo-et.lepik.io/list.txt",
+      "bytes": 15487,
+      "lines": 465,
+      "domains": 190,
+      "allow": 1,
+      "effective_rate": 0.4086,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-227-ko": {
+      "status": "ok",
+      "url": "https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard-classic.txt",
+      "bytes": 253378,
+      "lines": 4590,
+      "domains": 380,
+      "allow": 1,
+      "effective_rate": 0.0828,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-231-es": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easylistspanish.txt",
+      "bytes": 129015,
+      "lines": 2729,
+      "domains": 39,
+      "allow": 0,
+      "effective_rate": 0.0143,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-236-ro": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/tcptomato/ROad-Block/master/road-block-filters-light.txt",
+      "bytes": 90915,
+      "lines": 2734,
+      "domains": 97,
+      "allow": 0,
+      "effective_rate": 0.0355,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-243-sv": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/lassekongo83/Frellwits-filter-lists/master/Frellwits-Swedish-Filter.txt",
+      "bytes": 235815,
+      "lines": 3862,
+      "domains": 303,
+      "allow": 3,
+      "effective_rate": 0.0785,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-244-ko": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/yous/YousList/master/youslist.txt",
+      "bytes": 361793,
+      "lines": 7845,
+      "domains": 123,
+      "allow": 0,
+      "effective_rate": 0.0157,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-246-pl": {
+      "status": "ok",
+      "url": "https://easylist-downloads.adblockplus.org/easylistpolish.txt",
+      "bytes": 199535,
+      "lines": 3432,
+      "domains": 35,
+      "allow": 0,
+      "effective_rate": 0.0102,
+      "categories": [
+        "intl"
+      ]
+    },
+    "reg-254-mk": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/RandomAdversary/Macedonian-adBlock-Filters/master/Filters",
+      "bytes": 63212,
+      "lines": 825,
+      "domains": 139,
+      "allow": 0,
+      "effective_rate": 0.1685,
+      "categories": [
+        "intl"
+      ]
+    },
+    "goodbye-allow": {
+      "status": "ok",
+      "url": "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/allow.txt",
+      "bytes": 892011,
+      "lines": 14870,
+      "domains": 89,
+      "effective_rate": 0.006
+    }
+  },
+  "failures": []
+}
